@@ -1,6 +1,6 @@
 const blogs = require("../data/blogs");
 
-// Create Blog
+
 exports.createBlog = (req, res) => {
     const { title, content, author } = req.body;
 
@@ -26,7 +26,7 @@ exports.createBlog = (req, res) => {
     });
 };
 
-// Get All Blogs
+
 exports.getAllBlogs = (req, res) => {
     res.status(200).json({
         success: true,
@@ -35,7 +35,7 @@ exports.getAllBlogs = (req, res) => {
     });
 };
 
-// Get Single Blog
+
 exports.getBlogById = (req, res) => {
     const blog = blogs.find(
         (b) => b.id === req.params.id
@@ -54,7 +54,7 @@ exports.getBlogById = (req, res) => {
     });
 };
 
-// Update Blog
+
 exports.updateBlog = (req, res) => {
     const blog = blogs.find(
         (b) => b.id === req.params.id
@@ -78,7 +78,7 @@ exports.updateBlog = (req, res) => {
     });
 };
 
-// Delete Blog
+
 exports.deleteBlog = (req, res) => {
     const index = blogs.findIndex(
         (b) => b.id === req.params.id
